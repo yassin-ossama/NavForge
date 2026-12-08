@@ -1,0 +1,16 @@
+<root BTCPP_format="4">
+    <TreeNodesModel>
+        <Condition ID="BatteryOK"/>
+        <Action ID="ComputePath">
+            <output_port name="path" type="std::string"/>
+            <input_port name="goal" type="std::string"/>
+        </Action>
+        <Action ID="FollowPath">
+            <input_port name="path" type="std::string"/>
+        </Action>
+        <Condition ID="IsLocalised"/>
+        <Action ID="Relocalise"/>
+        <Action ID="ReturnToBase"/>
+        <Action ID="Wait"/>
+    </TreeNodesModel>
+</root>

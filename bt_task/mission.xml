@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4"
+      BTCPP_version="4.10"
+      main_tree_to_execute="MainTree">
+  <BehaviorTree ID="Control">
+    <FollowPath path="{path}"/>
+  </BehaviorTree>
+
+  <BehaviorTree ID="MainTree">
+    <Fallback>
+      <ReactiveSequence>
+        <BatteryOK/>
+        <Sequence>
+          <SubTree ID="Perception"/>
+          <ForceSuccess>
+            <Sequence>
+              <SubTree ID="Planning"
+                       goal="wp1"
+                       path="{path}"/>
+              <SubTree ID="Control"
+                       path="{path}"/>
+            </Sequence>
+          </ForceSuccess>
+          <ForceSuccess>
+            <Sequence>
+              <SubTree ID="Planning"
+                       goal="wp2"
+                       path="{path}"/>
+              <SubTree ID="Control"
+                       path="{path}"/>
+            </Sequence>
+          </ForceSuccess>
+          <ForceSuccess>
+            <Sequence>
+              <SubTree ID="Planning"
+                       goal="wp3"
+                       path="{path}"/>
+              <SubTree ID="Control"
+                       path="{path}"/>
+            </Sequence>
+          </ForceSuccess>
+        </Sequence>
+      </ReactiveSequence>
+      <ReturnToBase/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Perception">
+    <Fallback>
+      <IsLocalised/>
+      <Relocalise/>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Planning">
+    <RetryUntilSuccessful num_attempts="3">
+      <Fallback>
+        <ComputePath path="{path}"
+                     goal="{goal}"/>
+        <ForceFailure>
+          <Wait/>
+        </ForceFailure>
+      </Fallback>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Condition ID="BatteryOK"/>
+    <Action ID="ComputePath">
+      <output_port name="path"
+                   type="std::string"/>
+      <input_port name="goal"
+                  type="std::string"/>
+    </Action>
+    <Action ID="FollowPath">
+      <input_port name="path"
+                  type="std::string"/>
+    </Action>
+    <Condition ID="IsLocalised"/>
+    <Action ID="Relocalise"/>
+    <Action ID="ReturnToBase"/>
+    <Action ID="Wait"/>
+  </TreeNodesModel>
+
+</root>
